@@ -6,6 +6,7 @@ import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.respawninganimals.common.RespawningAnimals;
 import fuzs.respawninganimals.common.world.entity.SpawnReasonMob;
 import fuzs.respawninganimals.common.init.ModRegistry;
+import fuzs.respawninganimals.common.init.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -99,7 +100,7 @@ public class AnimalSpawningHandler {
     public static boolean isAnimalDespawningAllowed(EntityType<?> entityType, @Nullable GameRules gameRules, MobCategory mobCategory) {
         if (gameRules != null && !gameRules.get(ModRegistry.REMOVE_ANIMALS_WHEN_FAR_AWAY_GAME_RULE.value())) {
             return false;
-        } else if (entityType.builtInRegistryHolder().is(ModRegistry.PERSISTENT_ANIMALS_ENTITY_TYPE_TAG)) {
+        } else if (entityType.builtInRegistryHolder().is(ModTags.EntityTypes.PERSISTENT_ANIMALS)) {
             return false;
         } else {
             return mobCategory == MobCategory.CREATURE;

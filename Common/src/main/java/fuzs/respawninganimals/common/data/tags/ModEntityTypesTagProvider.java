@@ -2,7 +2,7 @@ package fuzs.respawninganimals.common.data.tags;
 
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
-import fuzs.respawninganimals.common.init.ModRegistry;
+import fuzs.respawninganimals.common.init.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -16,7 +16,7 @@ public class ModEntityTypesTagProvider extends AbstractTagsProvider<EntityType<?
     @Override
     public void addTags(HolderLookup.Provider provider) {
         // maulers are made persistent in Mob::finalizeSpawn which they really shouldn't be, but this way we can handle that
-        this.tag(ModRegistry.PERSISTENT_ANIMALS_ENTITY_TYPE_TAG)
+        this.tag(ModTags.EntityTypes.PERSISTENT_ANIMALS)
                 .addOptional("friendsandfoes:mauler",
                         "gamma_beasts:banndu",
                         "gamma_beasts:banndu_a",

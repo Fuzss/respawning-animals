@@ -1,11 +1,8 @@
 package fuzs.respawninganimals.common.init;
 
-import fuzs.puzzleslib.common.api.init.v3.registry.RegistryManager;
-import fuzs.puzzleslib.common.api.init.v3.tags.TagFactory;
+import fuzs.puzzleslib.common.api.init.v4.registrar.RegistryManager;
 import fuzs.respawninganimals.common.RespawningAnimals;
 import net.minecraft.core.Holder;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.gamerules.GameRuleCategory;
 
@@ -33,10 +30,6 @@ public class ModRegistry {
             128,
             0,
             512);
-
-    static final TagFactory TAGS = TagFactory.make(RespawningAnimals.MOD_ID);
-    public static final TagKey<EntityType<?>> PERSISTENT_ANIMALS_ENTITY_TYPE_TAG = TAGS.registerEntityTypeTag(
-            "persistent_animals");
 
     public static void bootstrap() {
         // NO-OP
